@@ -1,0 +1,53 @@
+
+
+{%extends "homepage.html"%}
+{%block content%}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<table class="table">
+    <tr>
+        <th>Cake Id</th>
+        <th>Cake Name</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Quantity</th>        
+        <th>Sub-Total</th>
+        <th>Delete</th>
+    </tr>
+    
+    {%for cake in items%}
+    <form method="post">
+    <tr>
+        <td>{{cake[0]}}
+            <input type="hidden" name="cart_id" value="{{cake[8]}}"/>
+        </td>
+        <td>{{cake[1]}}</td> 
+        <td>{{cake[3]}}</td>       
+        <td><img src="{{ url_for('static', filename=cake[4])}}" class="img-circle" style="width:80px;height:80px" alt="Image"></td>
+        
+        <td>
+            <button class="btn btn-success" type="button" onclick="decrement('{{cake[0]}}')"> - </button>
+            <input type="text"
+            id="qty_{{cake[0]}}" class="form" style="width:50px" name="qty" value="{{cake[5]}}" readonly/>
+            <button class="btn btn-success" type="button" onclick="increment('{{cake[0]}}')"> + </button>
+            <button class="btn btn-danger" type="submit" name="action" value="edit"> 
+                <span class="glyphicon glyphicon-edit"></span> Save </button>
+        </td>
+        <td>{{cake[7]}}
+            <input type="hidden" name="cart_id" value="{{cake[8]}}"/>
+        </td>
+        <td><button class="btn btn-danger" type="submit" name="action" value="delete"> <span class="glyphicon glyphicon-trash"></span> Delete </button></td>
+    </tr>
+</form>
+    {%endfor%}
+</table>
+<div style="display: flex;justify-content: center;">
+<h1>Total Bill  {{session["total"]}}</h1>
+</div>
+<div style="display: flex;justify-content: center;">
+<a href="/MakePayment"><button class="btn btn-success" type="button" > Proceed to make payment</button></a>
+</div>
+{%endblock%}
+
+
+

@@ -1,0 +1,22 @@
+{%extends "homepage.html"%}
+
+{%block content%}
+<div class="container">
+    <form method="post">
+    <div class="panel panel-primary">
+        <div class="panel-heading">Login</div>
+        <div class="panel-body">
+
+            <table class="table">
+                <tr><td>Login Id</td>
+                    <td><input type="text" name="uname" class="form-control"/></td>
+                <tr><td>Password</td>
+                        <td><input type="text" name="pwd" class="form-control"/></td>
+            </table>            
+            </div>
+        <div class="panel-footer">          
+          <button class="btn btn-danger" type="submit">Login</button></div>
+      </div>
+    </form>
+</div>
+{%endblock%}

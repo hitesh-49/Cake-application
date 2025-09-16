@@ -1,0 +1,27 @@
+{%extends "homepage.html"%}
+{%block content%}
+
+<form method="post">
+    <table class="table" style="display: flex; justify-content: center;">
+    <tr>
+        <td>Enter Card no</td> 
+        <td><input type="text" name="card_no" class="form-control" required></td>
+    </tr>
+    <tr>
+        <td>Enter CVV no</td> 
+        <td><input type="text" name="cvv" class="form-control" required></td>
+    </tr>
+    <tr>
+        <td>Enter Expiry</td> 
+        <td><input type="text" name="expiry" class="form-control" required></td>
+    </tr>
+    <tr>
+        <td>Total Amount</td>
+        <td><input type="text" name="amount" class="form-control" value="{{session['total']}}" readonly></td>
+    </tr>
+    <tr>
+        <td><button class="btn btn-danger" type="submit">Make Payment</button></td>
+    </tr>
+    </table>
+</form>
+{%endblock%}
